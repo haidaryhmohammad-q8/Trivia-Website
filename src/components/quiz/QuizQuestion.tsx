@@ -1,5 +1,5 @@
 import type { Lang } from "@/data/questions";
-import { answerText, getQuestion, type GameItem } from "@/lib/game";
+import { answerText, type GameItem } from "@/lib/game";
 import { STRINGS } from "@/i18n/strings";
 import { AnswerButton, type AnswerState } from "./AnswerButton";
 import { Icon } from "./Icon";
@@ -18,9 +18,9 @@ interface QuizQuestionProps {
 /** One question: the card, its four answers and the feedback line. */
 export function QuizQuestion({ item, number, total, lang, picked, onPick }: QuizQuestionProps) {
   const s = STRINGS[lang];
-  const q = getQuestion(item.id);
+  const q = item.question;
   const answered = picked !== undefined;
-  const headingId = `q-${item.id}`;
+  const headingId = `q-${q.id}`;
 
   const stateOf = (answer: number): AnswerState => {
     if (!answered) return "default";

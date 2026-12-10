@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { STRINGS } from "@/i18n/strings";
 import { useLanguage } from "@/i18n/useLanguage";
-import { answeredCount, isFinished, newGame, pick, scoreOf } from "@/lib/game";
+import { answeredCount, isFinished, newGame, pick, scoreOf, QUESTIONS_PER_GAME, type GameState } from "@/lib/game";
+import { fetchLiveQuestions } from "@/lib/liveQuestions";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ProgressIndicator } from "./ProgressIndicator";
 import { QuizQuestion } from "./QuizQuestion";
@@ -12,18 +13,34 @@ import { ScoreDisplay } from "./ScoreDisplay";
 
 export default function Game() {
   const [lang, setLang] = useLanguage();
-  // Game state holds only ids and indexes, so a language switch never touches it.
-  const [game, setGame] = useState(() => newGame());
+  // Each question holds both languages, so a language switch never touches game state.
+  // Null while a round is loading.
+  const [game, setGame] = useState<GameState | null>(null);
   const s = STRINGS[lang];
 
-  const total = game.items.length;
-  const score = scoreOf(game);
-  const done = answeredCount(game);
-  const finished = isFinished(game);
+  /** Loads a live round from Open Trivia DB, or one from the built-in bank if that fails. */
+  const startRound = useCallback(async (previous?: GameState) => {
+    setGame(null);
+    const live = await fetchLiveQuestions();
+    setGame(live ? newGame(previous, live) : newGame(previous));
+  }, []);
+
+  // Load the first round once (the ref stops React's dev double-run from fetching twice).
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    void startRound();
+  }, [startRound]);
+
+  const total = game?.items.length ?? QUESTIONS_PER_GAME;
+  const score = game ? scoreOf(game) : 0;
+  const done = game ? answeredCount(game) : 0;
+  const finished = game ? isFinished(game) : false;
 
   const playAgain = () => {
-    setGame((prev) => newGame(prev));
     window.scrollTo({ top: 0 });
+    void startRound(game ?? undefined);
   };
 
   return (
@@ -42,30 +59,38 @@ export default function Game() {
 
         <main>
           <p className="ql-intro">{s.intro}</p>
-          {/* `key` remounts the list for each new round, resetting focus and scroll anchors. */}
-          <ol className="ql-list" key={game.round}>
-            {game.items.map((item, i) => (
-              <QuizQuestion
-                key={item.id}
-                item={item}
-                number={i + 1}
-                total={total}
-                lang={lang}
-                picked={game.picks[item.id]}
-                onPick={(answer) => setGame((g) => pick(g, item.id, answer))}
-              />
-            ))}
-          </ol>
+          {game ? (
+            <>
+              {/* `key` remounts the list for each new round, resetting focus and scroll anchors. */}
+              <ol className="ql-list" key={game.round}>
+                {game.items.map((item, i) => (
+                  <QuizQuestion
+                    key={item.question.id}
+                    item={item}
+                    number={i + 1}
+                    total={total}
+                    lang={lang}
+                    picked={game.picks[item.question.id]}
+                    onPick={(answer) => setGame((g) => (g ? pick(g, item.question.id, answer) : g))}
+                  />
+                ))}
+              </ol>
 
-          {finished ? (
-            <ResultsCard
-              title={s.resultsTitle}
-              scoreText={s.resultsScore(score, total)}
-              message={s.resultsMessage(score, total)}
-              actionLabel={s.playAgain}
-              onPlayAgain={playAgain}
-            />
-          ) : null}
+              {finished ? (
+                <ResultsCard
+                  title={s.resultsTitle}
+                  scoreText={s.resultsScore(score, total)}
+                  message={s.resultsMessage(score, total)}
+                  actionLabel={s.playAgain}
+                  onPlayAgain={playAgain}
+                />
+              ) : null}
+            </>
+          ) : (
+            <p className="ql-loading" role="status">
+              {s.loading}
+            </p>
+          )}
         </main>
 
         <footer className="ql-credit">
