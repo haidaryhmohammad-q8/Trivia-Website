@@ -3,6 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Category, Difficulty, Question, Text } from "@/data/questions";
 import { QUESTIONS_PER_GAME } from "@/lib/game";
+import { MAX_TOPIC_LENGTH } from "@/lib/aiQuizClient";
 import { parseLooseJson } from "@/lib/jsonRepair";
 
 /**
@@ -18,8 +19,6 @@ const FREE_MODELS = [
   "nvidia/nemotron-3.5-super-vl:free",
   "google/gemma-4-31b-it:free",
 ];
-
-export const MAX_TOPIC_LENGTH = 100;
 
 /** Why a round couldn't be made. `status` is the HTTP status sent to the browser. */
 export type AiQuizErrorCode = "bad_topic" | "no_key" | "rate_limited" | "upstream" | "invalid_json" | "timeout";

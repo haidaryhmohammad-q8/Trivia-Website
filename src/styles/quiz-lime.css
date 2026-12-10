@@ -112,6 +112,39 @@
 }
 .ql-lang__btn[aria-pressed="true"] { background: var(--lime); color: var(--on-lime); }
 
+/* ---------- Mode switcher (Live / AI): the language pill, full width ---------- */
+.ql-mode { display: flex; }
+.ql-mode__btn { flex: 1; height: auto; min-height: 40px; padding-block: var(--space-1); font-weight: 600; }
+
+/* ---------- Topic form ---------- */
+.ql-topic { display: flex; gap: var(--space-3); margin-top: var(--space-6); }
+.ql-field {
+  flex: 1; min-width: 0; height: 52px; padding-inline: var(--space-5); box-sizing: border-box;
+  border: 2px solid var(--border-subtle); border-radius: var(--radius-pill);
+  background: var(--surface-raised); color: var(--ink);
+  font: 500 16px/24px var(--font-sans);
+}
+.ql-field::placeholder { color: var(--ink-muted); }
+.ql-field:hover:not(:disabled) { border-color: var(--border-control); }
+.ql-field:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-color: var(--lime); }
+.ql-field:disabled { opacity: .6; }
+@media (max-width: 420px) {
+  .ql-topic { flex-direction: column; }
+  .ql-field { flex: none; }
+}
+
+/* ---------- Error card ---------- */
+.ql-error {
+  display: grid; gap: var(--space-3); justify-items: center; text-align: center;
+  margin-top: var(--space-8); padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-xl); background: var(--surface-raised); color: var(--ink);
+  border: 2px solid var(--danger);
+}
+.ql-error__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--danger); color: #fff; }
+.ql-error__title { margin: 0; font: 600 20px/26px var(--font-sans); }
+.ql-error__msg { margin: 0; font: 400 16px/24px var(--font-sans); color: var(--ink-muted); }
+.ql-error__status { margin: 0 0 var(--space-2); font: 500 14px/20px var(--font-sans); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
 /* ---------- Score display ---------- */
 .ql-score {
   display: inline-flex; align-items: baseline; gap: var(--space-2); flex: none;

@@ -26,7 +26,33 @@ interface Strings {
   credit: string;
   category: Record<Category, string>;
   difficulty: Record<Difficulty, string>;
+
+  /* ---------- Quiz modes ---------- */
+  modeLabel: string;
+  modeLive: string;
+  modeAi: string;
+  aiIntro: string;
+  topicLabel: string;
+  topicPlaceholder: string;
+  quizMe: string;
+  aiLoading: string;
+  aiNote: string;
+  newQuestions: string;
+  aiErrorTitle: string;
+  aiError: Record<AiErrorCode, string>;
+  errorStatus: (status: string) => string;
+  tryAgain: string;
 }
+
+/** Why an AI round failed, as reported by /api/ai-quiz (plus `network` on the client). */
+export type AiErrorCode =
+  | "bad_topic"
+  | "no_key"
+  | "rate_limited"
+  | "upstream"
+  | "invalid_json"
+  | "timeout"
+  | "network";
 
 export const STRINGS: Record<Lang, Strings> = {
   en: {
@@ -64,6 +90,28 @@ export const STRINGS: Record<Lang, Strings> = {
       general: "General facts",
     },
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    modeLabel: "Quiz mode",
+    modeLive: "Live Quiz",
+    modeAi: "AI Quiz",
+    aiIntro: "Pick any topic and AI will write 5 questions about it. Answer each one once; every correct answer scores 1 point.",
+    topicLabel: "Quiz topic",
+    topicPlaceholder: "e.g. volcanoes, Marvel films, Andalusian history",
+    quizMe: "Quiz Me",
+    aiLoading: "Writing your questions…",
+    aiNote: "Questions are written by AI and may contain mistakes.",
+    newQuestions: "New questions",
+    aiErrorTitle: "We couldn't make your quiz",
+    aiError: {
+      bad_topic: "Enter a topic of up to 100 characters.",
+      no_key: "AI Quiz isn't set up on this server yet.",
+      rate_limited: "The free AI is busy right now. Wait a moment, then try again.",
+      upstream: "The AI service had a problem writing your quiz.",
+      invalid_json: "The AI's answer came back jumbled, so we couldn't turn it into a quiz.",
+      timeout: "The AI took too long to answer.",
+      network: "We couldn't reach the server. Check your connection.",
+    },
+    errorStatus: (status) => `Error code: ${status}`,
+    tryAgain: "Try Again",
   },
   ar: {
     appTitle: "اختبار المعلومات العامة",
@@ -100,5 +148,27 @@ export const STRINGS: Record<Lang, Strings> = {
       general: "معلومات عامة",
     },
     difficulty: { easy: "سهل", medium: "متوسط", hard: "صعب" },
+    modeLabel: "نوع الاختبار",
+    modeLive: "الاختبار المباشر",
+    modeAi: "اختبار الذكاء الاصطناعي",
+    aiIntro: "اختر أي موضوع، والذكاء الاصطناعي يكتب لك 5 أسئلة عنه. لكل سؤال محاولة وحدة، وكل إجابة صحيحة لها نقطة.",
+    topicLabel: "موضوع الاختبار",
+    topicPlaceholder: "مثلاً: البراكين، أفلام مارفل، تاريخ الأندلس",
+    quizMe: "اختبرني",
+    aiLoading: "جاري كتابة أسئلتك…",
+    aiNote: "الأسئلة يكتبها الذكاء الاصطناعي وقد تحتوي على أخطاء.",
+    newQuestions: "أسئلة جديدة",
+    aiErrorTitle: "ما قدرنا نجهّز اختبارك",
+    aiError: {
+      bad_topic: "اكتب موضوعاً لا يزيد على 100 حرف.",
+      no_key: "اختبار الذكاء الاصطناعي غير مفعّل على هذا الخادم بعد.",
+      rate_limited: "الذكاء الاصطناعي المجاني مشغول الآن. انتظر قليلاً ثم حاول مرة ثانية.",
+      upstream: "صارت مشكلة في خدمة الذكاء الاصطناعي أثناء كتابة اختبارك.",
+      invalid_json: "وصل رد الذكاء الاصطناعي بصيغة غير مرتبة، فما قدرنا نحوّله إلى اختبار.",
+      timeout: "تأخر الذكاء الاصطناعي في الرد.",
+      network: "ما قدرنا نوصل للخادم. تأكد من اتصالك بالإنترنت.",
+    },
+    errorStatus: (status) => `رمز الخطأ: ${status}`,
+    tryAgain: "حاول مرة ثانية",
   },
 };
