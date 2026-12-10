@@ -6,6 +6,8 @@
  * Numbers use Western digits in both languages, as the design system asks.
  */
 
+import { OPENTDB_QUESTIONS } from "./opentdbQuestions";
+
 export type Lang = "en" | "ar";
 export type Text = Record<Lang, string>;
 export type Category =
@@ -28,7 +30,7 @@ export interface Question {
 
 const t = (en: string, ar: string): Text => ({ en, ar });
 
-export const QUESTIONS: Question[] = [
+const LOCAL_QUESTIONS: Question[] = [
   /* ---------------- History ---------------- */
   {
     id: "his-01",
@@ -631,3 +633,6 @@ export const QUESTIONS: Question[] = [
     wrong: [t("The flying squirrel", "السنجاب الطائر"), t("The flying lemur", "الليمور الطائر"), t("The sugar glider", "السنجاب السكري")],
   },
 ];
+
+/** Every question the game draws from: the local set plus Open Trivia DB's. */
+export const QUESTIONS: Question[] = [...LOCAL_QUESTIONS, ...OPENTDB_QUESTIONS];

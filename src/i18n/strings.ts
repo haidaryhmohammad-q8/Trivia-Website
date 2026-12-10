@@ -22,6 +22,8 @@ interface Strings {
   resultsMessage: (score: number, total: number) => string;
   playAgain: string;
   loading: string;
+  /** Credit for Open Trivia DB, required by its CC BY-SA 4.0 license. */
+  credit: string;
   category: Record<Category, string>;
   difficulty: Record<Difficulty, string>;
 }
@@ -52,6 +54,7 @@ export const STRINGS: Record<Lang, Strings> = {
             : "Tough round. Give it another go.",
     playAgain: "Play again",
     loading: "Loading questions…",
+    credit: "Some questions are from Open Trivia DB (CC BY-SA 4.0), translated into Arabic by Claude.",
     category: {
       history: "History",
       geography: "Geography",
@@ -87,6 +90,7 @@ export const STRINGS: Record<Lang, Strings> = {
             : "جولة صعبة. جرّب مرة ثانية.",
     playAgain: "العب مرة ثانية",
     loading: "جاري تحميل الأسئلة…",
+    credit: "بعض الأسئلة من Open Trivia DB (CC BY-SA 4.0)، وترجمها Claude إلى العربية.",
     category: {
       history: "تاريخ",
       geography: "جغرافيا",

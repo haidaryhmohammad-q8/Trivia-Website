@@ -67,6 +67,12 @@ export default function Game() {
             />
           ) : null}
         </main>
+
+        <footer className="ql-credit">
+          <a href="https://opentdb.com" target="_blank" rel="noopener noreferrer">
+            {s.credit}
+          </a>
+        </footer>
       </div>
     </div>
   );
