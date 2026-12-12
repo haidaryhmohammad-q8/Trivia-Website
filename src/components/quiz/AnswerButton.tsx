@@ -13,7 +13,7 @@ interface AnswerButtonProps {
   children: React.ReactNode;
 }
 
-/** A white answer card with a radio ring (the design system's QuizOption). */
+/** A cream answer card with a radio ring (the design system's ChoiceCard). */
 export function AnswerButton({ state = "default", chosen = false, disabled, tag, onSelect, children }: AnswerButtonProps) {
   const mark =
     state === "correct" ? <Icon name="check" size={14} /> : state === "wrong" ? <Icon name="close" size={14} /> : null;
@@ -25,13 +25,13 @@ export function AnswerButton({ state = "default", chosen = false, disabled, tag,
       aria-checked={chosen}
       disabled={disabled}
       onClick={onSelect}
-      className={`ql-opt ql-opt--${state}`}
+      className={`sm-opt sm-opt--${state}`}
     >
-      <span className="ql-opt__ring" aria-hidden="true">
+      <span className="sm-opt__ring" aria-hidden="true">
         {mark}
       </span>
-      <span className="ql-opt__label">{children}</span>
-      {tag && (state === "correct" || state === "wrong") ? <span className="ql-opt__tag">{tag}</span> : null}
+      <span className="sm-opt__label">{children}</span>
+      {tag && (state === "correct" || state === "wrong") ? <span className="sm-opt__tag">{tag}</span> : null}
     </button>
   );
 }

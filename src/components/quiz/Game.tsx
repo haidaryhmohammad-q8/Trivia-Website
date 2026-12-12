@@ -8,6 +8,7 @@ import { answeredCount, newGame, pick, scoreOf, QUESTIONS_PER_GAME, type GameSta
 import { fetchLiveQuestions } from "@/lib/liveQuestions";
 import { ErrorCard } from "./ErrorCard";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LoadingState } from "./LoadingState";
 import { ModeSwitcher, type QuizMode } from "./ModeSwitcher";
 import { ProgressIndicator } from "./ProgressIndicator";
 import { RoundView } from "./RoundView";
@@ -72,11 +73,11 @@ export default function Game() {
   const scrollTop = () => window.scrollTo({ top: 0 });
 
   return (
-    <div className="ql-screen" data-theme="dark">
-      <div className="ql-shell">
-        <header className="ql-topbar">
-          <div className="ql-topbar__row">
-            <h1 className="ql-topbar__title">{s.appTitle}</h1>
+    <div className="sm-screen">
+      <div className="sm-shell">
+        <header className="sm-topbar">
+          <div className="sm-topbar__row">
+            <h1 className="sm-topbar__title">{s.appTitle}</h1>
             <LanguageSwitcher value={lang} onChange={setLang} label={s.languageLabel} />
           </div>
           <ModeSwitcher
@@ -86,7 +87,7 @@ export default function Game() {
             liveLabel={s.modeLive}
             aiLabel={s.modeAi}
           />
-          <div className="ql-topbar__stats">
+          <div className="sm-topbar__stats">
             <ProgressIndicator label={s.answered(done, total)} ariaLabel={s.progressLabel} done={done} total={total} />
             <ScoreDisplay label={s.score} score={score} total={total} />
           </div>
@@ -94,7 +95,7 @@ export default function Game() {
 
         {mode === "live" ? (
           <main key="live">
-            <p className="ql-intro">{s.intro}</p>
+            <p className="sm-intro">{s.intro}</p>
             {liveGame ? (
               <RoundView
                 key={liveGame.round}
@@ -108,14 +109,12 @@ export default function Game() {
                 }}
               />
             ) : (
-              <p className="ql-loading" role="status">
-                {s.loading}
-              </p>
+              <LoadingState title={s.loading} />
             )}
           </main>
         ) : (
           <main key="ai">
-            <p className="ql-intro">{s.aiIntro}</p>
+            <p className="sm-intro">{s.aiIntro}</p>
             <TopicForm
               label={s.topicLabel}
               placeholder={s.topicPlaceholder}
@@ -126,9 +125,7 @@ export default function Game() {
             />
 
             {ai.status === "loading" ? (
-              <p className="ql-loading" role="status">
-                {s.aiLoading}
-              </p>
+              <LoadingState title={s.aiLoading} />
             ) : ai.status === "error" ? (
               <ErrorCard
                 title={s.aiErrorTitle}
@@ -155,7 +152,7 @@ export default function Game() {
           </main>
         )}
 
-        <footer className="ql-credit">
+        <footer className="sm-credit">
           {mode === "live" ? (
             <a href="https://opentdb.com" target="_blank" rel="noopener noreferrer">
               {s.credit}

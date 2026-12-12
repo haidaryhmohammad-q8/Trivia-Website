@@ -15,12 +15,12 @@ export function ModeSwitcher({ value, onChange, label, liveLabel, aiLabel }: Mod
     ["ai", aiLabel],
   ];
   return (
-    <div className="ql-lang ql-mode" role="group" aria-label={label}>
+    <div className="sm-lang sm-mode" role="group" aria-label={label}>
       {options.map(([mode, text]) => (
         <button
           key={mode}
           type="button"
-          className="ql-lang__btn ql-mode__btn"
+          className="sm-lang__btn sm-mode__btn"
           aria-pressed={value === mode}
           onClick={() => onChange(mode)}
         >

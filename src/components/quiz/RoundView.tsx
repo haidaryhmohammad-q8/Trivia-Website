@@ -21,7 +21,7 @@ export function RoundView({ game, lang, onPick, playAgainLabel, onPlayAgain }: R
 
   return (
     <>
-      <ol className="ql-list">
+      <ol className="sm-list">
         {game.items.map((item, i) => (
           <QuizQuestion
             key={item.question.id}

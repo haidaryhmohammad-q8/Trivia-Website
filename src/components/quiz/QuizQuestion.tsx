@@ -32,12 +32,12 @@ export function QuizQuestion({ item, number, total, lang, picked, onPick }: Quiz
   const meta = `${s.questionOf(number, total)} · ${s.category[q.category]} · ${s.difficulty[q.difficulty]}`;
 
   return (
-    <li className="ql-question">
+    <li className="sm-question">
       <QuestionCard meta={meta} headingId={headingId}>
         {q.question[lang]}
       </QuestionCard>
 
-      <div className="ql-options" role="radiogroup" aria-labelledby={headingId}>
+      <div className="sm-options" role="radiogroup" aria-labelledby={headingId}>
         {item.order.map((answer) => {
           const state = stateOf(answer);
           return (
@@ -55,10 +55,10 @@ export function QuizQuestion({ item, number, total, lang, picked, onPick }: Quiz
         })}
       </div>
 
-      <div className="ql-feedback" aria-live="polite">
+      <div className="sm-feedback" aria-live="polite">
         {answered ? (
-          <p className="ql-feedback__msg">
-            <span className={`ql-feedback__icon ql-feedback__icon--${picked === 0 ? "correct" : "wrong"}`}>
+          <p className="sm-feedback__msg">
+            <span className={`sm-feedback__icon sm-feedback__icon--${picked === 0 ? "correct" : "wrong"}`}>
               <Icon name={picked === 0 ? "check" : "close"} size={14} />
             </span>
             <span>{picked === 0 ? s.correct : s.wrong(q.correct[lang])}</span>

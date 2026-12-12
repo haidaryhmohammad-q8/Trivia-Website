@@ -7,13 +7,13 @@ interface ProgressIndicatorProps {
   total: number;
 }
 
-/** Lime segmented bar: one segment per question, filled once it is answered. */
+/** Purple segmented bar: one segment per question, filled once it is answered. */
 export function ProgressIndicator({ label, ariaLabel, done, total }: ProgressIndicatorProps) {
   return (
-    <div className="ql-progress">
-      <span className="ql-progress__label">{label}</span>
+    <div className="sm-progress">
+      <span className="sm-progress__label">{label}</span>
       <div
-        className="ql-progress__track"
+        className="sm-progress__track"
         role="progressbar"
         aria-label={ariaLabel}
         aria-valuemin={0}
@@ -22,7 +22,7 @@ export function ProgressIndicator({ label, ariaLabel, done, total }: ProgressInd
         style={{ "--count": total } as React.CSSProperties}
       >
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`ql-progress__seg${i < done ? " is-done" : ""}`} />
+          <span key={i} className={`sm-progress__seg${i < done ? " is-done" : ""}`} />
         ))}
       </div>
     </div>

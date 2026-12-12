@@ -23,13 +23,13 @@ export function TopicForm({ label, placeholder, submitLabel, maxLength, disabled
   };
 
   return (
-    <form className="ql-topic" onSubmit={submit}>
-      <label htmlFor="ql-topic-input" className="ql-sr-only">
+    <form className="sm-topic" onSubmit={submit}>
+      <label htmlFor="sm-topic-input" className="sm-sr-only">
         {label}
       </label>
       <input
-        id="ql-topic-input"
-        className="ql-field"
+        id="sm-topic-input"
+        className="sm-field"
         type="text"
         value={topic}
         onChange={(e) => setTopic(e.target.value)}

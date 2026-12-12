@@ -1,4 +1,4 @@
-// Line icons from the Quiz Lime set: 24px grid, stroke 2, currentColor.
+// Line icons for The Story Machine: 24px grid, stroke 2, currentColor.
 const PATHS = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   close: "M6 6l12 12M18 6L6 18",
@@ -12,7 +12,7 @@ export type IconName = keyof typeof PATHS;
 export function Icon({ name, size = 24, className }: { name: IconName; size?: number; className?: string }) {
   return (
     <svg
-      className={["ql-icon", className].filter(Boolean).join(" ")}
+      className={["sm-icon", className].filter(Boolean).join(" ")}
       width={size}
       height={size}
       viewBox="0 0 24 24"

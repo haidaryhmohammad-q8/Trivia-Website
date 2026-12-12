@@ -23,12 +23,17 @@ export function ResultsCard({ title, scoreText, message, actionLabel, onPlayAgai
   }, []);
 
   return (
-    <section ref={ref} className="ql-results" aria-labelledby="results-title">
-      <h2 id="results-title" ref={headingRef} tabIndex={-1} className="ql-results__title">
+    <section ref={ref} className="sm-results" aria-labelledby="results-title">
+      <div className="sm-results__stars" aria-hidden="true">
+        <span>✦</span>
+        <span>✦</span>
+        <span>✦</span>
+      </div>
+      <h2 id="results-title" ref={headingRef} tabIndex={-1} className="sm-results__title">
         {title}
       </h2>
-      <p className="ql-results__score">{scoreText}</p>
-      <p className="ql-results__msg">{message}</p>
+      <p className="sm-results__score">{scoreText}</p>
+      <p className="sm-results__msg">{message}</p>
       <Button variant="primary" block onClick={onPlayAgain}>
         {actionLabel}
       </Button>

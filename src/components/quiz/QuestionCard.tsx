@@ -6,12 +6,12 @@ interface QuestionCardProps {
   headingId?: string;
 }
 
-/** The green gradient card that holds one question. Options sit below it, never inside. */
+/** The cream card that holds one question. Options sit below it, never inside. */
 export function QuestionCard({ meta, children, headingId }: QuestionCardProps) {
   return (
-    <div className="ql-qcard">
-      <p className="ql-qcard__meta">{meta}</p>
-      <h2 className="ql-qcard__text" id={headingId}>
+    <div className="sm-qcard">
+      <p className="sm-qcard__meta">{meta}</p>
+      <h2 className="sm-qcard__text" id={headingId}>
         {children}
       </h2>
     </div>

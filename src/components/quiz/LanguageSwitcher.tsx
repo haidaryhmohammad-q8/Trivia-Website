@@ -10,13 +10,13 @@ interface LanguageSwitcherProps {
 /** Two-option pill toggle. Each option is written in its own language. */
 export function LanguageSwitcher({ value, onChange, label }: LanguageSwitcherProps) {
   return (
-    <div className="ql-lang" role="group" aria-label={label}>
+    <div className="sm-lang" role="group" aria-label={label}>
       {LANGS.map((lang) => (
         <button
           key={lang}
           type="button"
           lang={lang}
-          className="ql-lang__btn"
+          className="sm-lang__btn"
           aria-pressed={value === lang}
           onClick={() => onChange(lang)}
         >

@@ -1,12 +1,13 @@
 @import "tailwindcss";
-@import "../styles/quiz-lime.css";
+@import "../styles/story-machine.css";
 
 html,
 body {
   margin: 0;
-  background: #121c24;
+  background: var(--cream-100);
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+  color: var(--midnight-900);
 }
